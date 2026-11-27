@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>VideoLift Pro — TikTok Video Tool</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0e11;--panel:#17191f;--panel2:#20232b;--line:#30343e;--muted:#9ba2b1;--text:#f5f6fa;--cyan:#25f4ee;--pink:#fe2c55;--green:#3ddc97}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 85% -10%,#253039 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.wrap{width:min(760px,100%);margin:auto;padding:26px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:38px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--pink));display:grid;place-items:center;color:#08090b;font-size:22px;font-weight:900;box-shadow:4px 4px 0 #fff2}.pill{border:1px solid #34433f;color:#9af0cb;background:#14251f;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:750;letter-spacing:.7px}
+.hero{text-align:center;margin:0 auto 26px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.08;margin:10px 0 12px;letter-spacing:-1.7px}.hero h1 span{background:linear-gradient(90deg,var(--cyan),#fff 50%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0 auto;max-width:520px}
+.card{background:linear-gradient(180deg,#1a1c23,#14161b);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px #0005}.label{font-size:12px;color:#c3c8d2;font-weight:750;display:block;margin-bottom:10px}.inputrow{display:flex;gap:9px}.url{width:100%;min-width:0;background:#0d0f13;border:1px solid #363b46;border-radius:13px;padding:15px 14px;color:white;font-size:14px;outline:none}.url:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #25f4ee18}.btn{border:0;border-radius:13px;padding:0 19px;font-weight:850;cursor:pointer;white-space:nowrap;background:linear-gradient(100deg,var(--cyan),#9affee);color:#071113;transition:.18s}.btn:disabled{opacity:.55;cursor:wait}.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}.hint{color:var(--muted);font-size:12px;margin:10px 2px 0}.status{display:none;margin-top:15px;padding:12px 13px;border-radius:12px;background:#20232b;color:#dce1ea;font-size:13px}.status.show{display:block}.status.error{border:1px solid #733544;color:#ffb4c2;background:#29171d}.status.ok{border:1px solid #285d49;color:#aaf0d0;background:#14251f}
+.result{display:none;margin-top:18px;grid-template-columns:112px 1fr;gap:15px;align-items:start}.result.show{display:grid}.cover{width:112px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#090a0c}.meta{min-width:0}.meta h3{font-size:15px;margin:0 0 5px;line-height:1.35}.meta p{font-size:12px;color:var(--muted);margin:0 0 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions a,.secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #424854;background:#242832;color:#fff;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:750;cursor:pointer}.actions .primary{background:linear-gradient(100deg,var(--cyan),#9affee);color:#071113;border:0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0 0}.feature{background:#15171c;border:1px solid #292d36;border-radius:14px;padding:13px 12px}.feature b{display:block;font-size:12px;margin:5px 0 2px}.feature span{font-size:11px;color:var(--muted)}.ico{font-size:19px}.foot{margin-top:25px;color:#858c99;font-size:11px;text-align:center}.foot a{color:#b8c1d0}.history{margin-top:22px}.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.history h2{font-size:14px;margin:0}.clear{background:none;border:0;color:#aab2c0;font-size:12px;cursor:pointer}.history-list{display:grid;gap:8px}.hist{display:flex;align-items:center;gap:10px;background:#15171c;border:1px solid #292d36;border-radius:12px;padding:10px}.hist .urltxt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c5cbd5;font-size:12px;flex:1}.hist button{background:#252a33;border:0;color:white;border-radius:8px;padding:7px 9px;cursor:pointer;font-size:11px}
+@media(max-width:560px){.wrap{padding:20px 14px 40px}.top{margin-bottom:30px}.card{padding:16px}.inputrow{flex-direction:column}.btn{min-height:48px}.features{gap:7px}.feature{padding:11px 9px}.result{grid-template-columns:90px 1fr}.cover{width:90px}.hero p{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">♪</div><span>VIDEO<span style="color:var(--cyan)">LIFT</span></span></div>
+    <div class="pill">● NO SERVER MODE</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">MULTI-PLATFORM VIDEO TOOL</div>
+    <h1>Tải video <span>đa nền tảng</span></h1>
+    <p>Hỗ trợ nhận diện liên kết TikTok và Facebook. Không cần cài ứng dụng.</p>
+  </section>
+
+  <main class="card">
+    <label class="label" for="videoUrl">LIÊN KẾT VIDEO TIKTOK / FACEBOOK</label>
+    <div class="inputrow">
+      <input id="videoUrl" class="url" type="url" placeholder="Dán link TikTok hoặc Facebook vào đây..." autocomplete="off">
+      <button id="getBtn" class="btn">LẤY VIDEO ↓</button>
+    </div>
+    <div class="hint">Tự nhận diện TikTok và Facebook. Video riêng tư, yêu cầu đăng nhập hoặc bị giới hạn có thể không tải được.</div>
+    <div id="status" class="status" role="status"></div>
+    <section id="result" class="result">
+      <img id="cover" class="cover" alt="Ảnh bìa video">
+      <div class="meta">
+        <h3 id="videoTitle">Video TikTok</h3>
+        <p id="videoAuthor"></p>
+        <div class="actions">
+          <button id="downloadBtn" class="btn primary" type="button">↓ Tải MP4</button>
+          <a id="openBtn" href="#" target="_blank" rel="noopener">Mở video</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="card" style="margin-top:14px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div style="font-size:25px">📲</div>
+      <div>
+        <div style="font-weight:850">PHÍM TẮT IPHONE — VIDEOLIFT</div>
+        <div style="font-size:12px;color:var(--muted)">Nhận link TikTok từ bảng Chia sẻ của iPhone</div>
+      </div>
+    </div>
+    <a id="installShortcutBtn" class="btn" href="shortcuts://create-shortcut"
+       style="display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none">
+       ＋ MỞ PHÍM TẮT ĐỂ THIẾT LẬP
+    </a>
+    <div style="font-size:12px;color:var(--muted);margin-top:10px">
+      Lưu ý: nút này mở ứng dụng Phím tắt để tạo mới, chưa thể tự cài hoàn chỉnh. Apple chỉ cho phép cài tự động bằng liên kết iCloud Shortcut đã được tạo và chia sẻ trước đó.
+    </div>
+    <div style="margin-top:12px">
+      <button id="shortcutGuideBtn" class="secondary" type="button">XEM CÁCH THIẾT LẬP</button>
+    </div>
+    <div id="shortcutGuide" class="status" style="line-height:1.65">
+      <b>Tạo shortcut nhận link TikTok:</b><br>
+      1. Trong Phím tắt, tạo shortcut mới và đặt tên <b>VideoLift</b>.<br>
+      2. Mở Chi tiết, bật <b>Hiển thị trong bảng Chia sẻ</b>, chọn đầu vào URL và Văn bản.<br>
+      3. Thêm hành động lấy URL từ Đầu vào Phím tắt.<br>
+      4. Thêm hành động Mã hóa URL cho URL đầu vào.<br>
+      5. Thêm hành động URL với địa chỉ trang VideoLift của anh, nối <code>?url=</code> và kết quả đã mã hóa.<br>
+      6. Thêm hành động Mở URL rồi lưu shortcut.<br><br>
+      Sau khi tạo xong, dùng TikTok → Chia sẻ → VideoLift. Trang sẽ tự điền link và anh bấm LẤY VIDEO.
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature"><div class="ico">⚡</div><b>Nhanh gọn</b><span>Thao tác ngay trên trình duyệt</span></div>
+    <div class="feature"><div class="ico">📱</div><b>Thân thiện mobile</b><span>Dùng tốt trên iPhone</span></div>
+    <div class="feature"><div class="ico">🔒</div><b>Không lưu link lên server riêng</b><span>Lịch sử chỉ ở máy này</span></div>
+  </section>
+
+  <section class="history">
+    <div class="history-head"><h2>Lịch sử gần đây</h2><button class="clear" id="clearHistory">Xóa lịch sử</button></div>
+    <div class="history-list" id="historyList"></div>
+  </section>
+
+  <footer class="foot">
+    <strong style="color:#dce2ec">VideoLift Pro <span style="color:var(--cyan)">v1.2.0</span></strong><br>
+    <span>Build 2026.11.27 · Multi-Platform · No Server Edition</span><br>
+    Công cụ cá nhân • Chỉ tải nội dung bạn có quyền sử dụng.<br>
+    Không liên kết hoặc được TikTok/Facebook chứng thực. Dịch vụ bên thứ ba có thể thay đổi hoặc ngừng hoạt động.
+  </footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const input = $('videoUrl'), btn = $('getBtn'), statusBox = $('status');
+let currentVideoUrl = '';
+let currentVideoName = 'tiktok-video.mp4';
+
+// Nhận link chia sẻ từ iPhone Shortcuts. Hỗ trợ ?url=, ?text=, ?input=.
+try {
+  const params = new URLSearchParams(window.location.search);
+  const candidates = [
+    params.get('url'),
+    params.get('text'),
+    params.get('input'),
+    params.get('share_url')
+  ].filter(Boolean);
+
+  let sharedUrl = '';
+  for (const candidate of candidates) {
+    // Share Sheet đôi khi truyền cả đoạn văn bản có kèm URL.
+    const match = candidate.match(/https?:\/\/(?:www\.|vm\.|vt\.)?tiktok\.com\/[^\s"'<>]+|https?:\/\/(?:www\.|m\.|mbasic\.|web\.)?facebook\.com\/[^\s"'<>]+|https?:\/\/fb\.watch\/[^\s"'<>]+/i);
+    const possible = (match ? match[0] : candidate).replace(/[),.]+$/, '');
+    if (isTikTokUrl(possible)) {
+      sharedUrl = possible;
+      break;
+    }
+  }
+
+  if (sharedUrl) {
+    input.value = sharedUrl;
+    showStatus('Đã tự nhận link TikTok từ bảng Chia sẻ. Nhấn LẤY VIDEO để tiếp tục.', 'ok');
+  }
+} catch (_) {}
+
+function showStatus(message, type='') {
+  statusBox.textContent = message;
+  statusBox.className = 'status show ' + type;
+}
+function detectPlatform(value) {
+  try {
+    const u = new URL(value);
+    const host = u.hostname.toLowerCase().replace(/^www\./, '');
+    if (/(^|\.)tiktok\.com$/.test(host)) return 'tiktok';
+    if (/(^|\.)facebook\.com$/.test(host) || host === 'fb.watch') return 'facebook';
+  } catch {}
+  return '';
+}
+function isTikTokUrl(value) {
+  return detectPlatform(value) === 'tiktok';
+}
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem('videolift_history') || '[]'); }
+  catch { return []; }
+}
+function saveHistory(url) {
+  const list = [url, ...getHistory().filter(x => x !== url)].slice(0,6);
+  localStorage.setItem('videolift_history', JSON.stringify(list));
+  renderHistory();
+}
+function renderHistory() {
+  const list = getHistory();
+  $('historyList').innerHTML = '';
+  if (!list.length) {
+    const empty = document.createElement('div');
+    empty.className = 'hint'; empty.textContent = 'Chưa có liên kết nào được xử lý.';
+    $('historyList').appendChild(empty); return;
+  }
+  list.forEach(url => {
+    const row = document.createElement('div'); row.className = 'hist';
+    const label = document.createElement('div'); label.className = 'urltxt'; label.textContent = url;
+    const copy = document.createElement('button'); copy.textContent = 'Dán lại';
+    copy.addEventListener('click', () => { input.value = url; input.focus(); window.scrollTo({top:0,behavior:'smooth'}); });
+    row.append(label, copy); $('historyList').appendChild(row);
+  });
+}
+function safeText(value, fallback) {
+  return typeof value === 'string' && value.trim() ? value : fallback;
+}
+async function fetchVideo() {
+  const url = input.value.trim();
+  $('result').classList.remove('show');
+  const platform = detectPlatform(url);
+  if (!platform) {
+    showStatus('Link chưa được hỗ trợ. Vui lòng nhập link TikTok hoặc Facebook hợp lệ.', 'error'); return;
+  }
+
+  if (platform === 'facebook') {
+    currentVideoUrl = '';
+    currentVideoName = 'facebook-video.mp4';
+    $('cover').src = '';
+    $('videoTitle').textContent = 'Video Facebook';
+    $('videoAuthor').textContent = 'Liên kết Facebook đã được nhận diện';
+    $('downloadBtn').textContent = 'MỞ TRÌNH TẢI FACEBOOK ↗';
+    $('openBtn').href = url;
+    $('result').classList.add('show');
+    showStatus('Đã nhận link Facebook. Vì trang HTML tĩnh không có máy chủ trung gian và Facebook hạn chế truy cập video qua trình duyệt (đăng nhập/CORS), VideoLift sẽ chuyển link sang dịch vụ tải bên ngoài. Chỉ dùng với video công khai mà anh có quyền tải.', 'ok');
+    saveHistory(url);
+    return;
+  }
+
+  $('downloadBtn').textContent = '↓ Tải MP4';
+  btn.disabled = true; btn.textContent = 'ĐANG XỬ LÝ…';
+  showStatus('Đang kết nối dịch vụ phân tích TikTok…');
+  try {
+    // Dịch vụ phân tích của bên thứ ba; không phải máy chủ do trang này vận hành.
+    const body = new URLSearchParams({url, hd: '1'});
+    const response = await fetch('https://www.tikwm.com/api/', {
+      method: 'POST',
+      headers: {'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'},
+      body: body.toString()
+    });
+    if (!response.ok) throw new Error('Dịch vụ trả về HTTP ' + response.status);
+    const json = await response.json();
+    if (json.code !== 0 || !json.data) throw new Error(json.msg || 'Không lấy được dữ liệu video.');
+    const data = json.data;
+    const video = data.hdplay || data.play || data.wmplay;
+    if (!video) throw new Error('Không tìm thấy đường dẫn video.');
+    currentVideoUrl = video;
+    $('cover').src = data.cover || data.origin_cover || '';
+    $('videoTitle').textContent = safeText(data.title, 'Video TikTok');
+    $('videoAuthor').textContent = data.author && data.author.nickname ? '@' + data.author.nickname : 'Video công khai';
+    currentVideoUrl = video;
+    const idPart = (data.id || Date.now()).toString().replace(/[^a-zA-Z0-9_-]/g, '');
+    currentVideoName = 'tiktok-' + idPart + '.mp4';
+    $('openBtn').href = video;
+    $('result').classList.add('show');
+    showStatus('Đã lấy được video. Nhấn “Tải MP4” để lưu. Nếu iPhone mở video thay vì tải, hãy dùng Chia sẻ → Lưu vào Tệp.', 'ok');
+    saveHistory(url);
+  } catch (err) {
+    const msg = String(err && err.message || err);
+    if (msg.includes('Failed to fetch') || msg.includes('NetworkError')) {
+      showStatus('Trình duyệt không kết nối được API (có thể do CORS hoặc mạng). Đây là giới hạn của chế độ không máy chủ; hãy thử mở bằng Safari/Chrome hoặc thử lại sau.', 'error');
+    } else {
+      showStatus('Không tải được video: ' + msg + ' Video có thể riêng tư, đã bị xóa hoặc dịch vụ bên thứ ba đang lỗi.', 'error');
+    }
+  } finally {
+    btn.disabled = false; btn.textContent = 'LẤY VIDEO ↓';
+  }
+}
+btn.addEventListener('click', fetchVideo);
+
+$('downloadBtn').addEventListener('click', async () => {
+  const platform = detectPlatform(input.value.trim());
+  if (platform === 'facebook') {
+    const fbUrl = input.value.trim();
+    try {
+      await navigator.clipboard.writeText(fbUrl);
+      showStatus('Đã sao chép link Facebook. Mở FDown trong tab mới, dán link vào ô tải rồi làm theo hướng dẫn của dịch vụ.', 'ok');
+    } catch {
+      showStatus('Đang mở FDown. Hãy dán link Facebook của anh vào ô nhập trên trang đó.', 'ok');
+    }
+    window.open('https://fdown.net/', '_blank', 'noopener');
+    return;
+  }
+  if (!currentVideoUrl) {
+    showStatus('Chưa có video để tải. Anh hãy dán link TikTok và bấm LẤY VIDEO trước nhé.', 'error');
+    return;
+  }
+  const downloadButton = $('downloadBtn');
+  downloadButton.disabled = true;
+  downloadButton.textContent = 'ĐANG TẢI…';
+  showStatus('Đang tải dữ liệu video về thiết bị. Vui lòng chờ…');
+  try {
+    const response = await fetch(currentVideoUrl, {mode: 'cors'});
+    if (!response.ok) throw new Error('Máy chủ video trả về HTTP ' + response.status);
+    const blob = await response.blob();
+    if (!blob.size) throw new Error('Tệp video nhận được đang trống.');
+    const type = blob.type && blob.type.includes('video') ? blob.type : 'video/mp4';
+    const file = new Blob([blob], {type});
+    const objectUrl = URL.createObjectURL(file);
+
+    // Trên iOS, Web Share API có thể mở bảng chia sẻ để người dùng chọn Lưu video/Tệp.
+    const videoFile = new File([file], currentVideoName, {type: 'video/mp4'});
+    if (navigator.canShare && navigator.canShare({files: [videoFile]}) && navigator.share) {
+      try {
+        await navigator.share({files: [videoFile], title: 'TikTok video'});
+        showStatus('Đã mở bảng chia sẻ. Chọn Lưu video hoặc Lưu vào Tệp để lưu về iPhone.', 'ok');
+      } catch (shareError) {
+        if (shareError.name !== 'AbortError') throw shareError;
+      } finally {
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+      }
+    } else {
+      const a = document.createElement('a');
+      a.href = objectUrl;
+      a.download = currentVideoName;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showStatus('Đã gửi yêu cầu tải ' + currentVideoName + '. Kiểm tra mục Tải về của trình duyệt.', 'ok');
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+    }
+  } catch (err) {
+    const message = String(err && err.message || err);
+    if (message.includes('Failed to fetch') || message.includes('NetworkError') || message.includes('CORS')) {
+      showStatus('Không thể tải trực tiếp vì máy chủ video chặn trình duyệt (CORS). Đây là giới hạn của nguồn video; hãy dùng nút “Mở video” rồi chọn Chia sẻ → Lưu vào Tệp. Muốn tải trực tiếp ổn định cần API cho phép CORS hoặc máy chủ trung gian.', 'error');
+    } else {
+      showStatus('Tải video thất bại: ' + message, 'error');
+    }
+  } finally {
+    downloadButton.disabled = false;
+    downloadButton.textContent = '↓ Tải MP4';
+  }
+});
+input.addEventListener('keydown', e => { if (e.key === 'Enter') fetchVideo(); });
+$('clearHistory').addEventListener('click', () => { localStorage.removeItem('videolift_history'); renderHistory(); });
+
+$('shortcutGuideBtn').addEventListener('click', () => {
+  $('shortcutGuide').classList.toggle('show');
+  if ($('shortcutGuide').classList.contains('show')) {
+    $('shortcutGuide').scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+});
+
+renderHistory();
+</script>
+</body>
+</html>
